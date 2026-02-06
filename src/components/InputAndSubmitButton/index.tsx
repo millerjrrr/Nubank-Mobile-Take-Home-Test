@@ -1,10 +1,13 @@
 import { StyleSheet, View } from "react-native";
 import AppTextInput from "./AppTextInput";
 import SubmitButton from "./SubmitButton";
+import { LinkDataObject } from "../../types";
 
 const InputAndSubmitButton: React.FC<{
   searchKeyword: string;
   setSearchKeyword: (value: string) => void;
+  list: LinkDataObject[];
+  setList: (value: LinkDataObject[]) => void;
 }> = ({ searchKeyword, setSearchKeyword }) => {
   return (
     <View style={styles.container}>
@@ -12,7 +15,11 @@ const InputAndSubmitButton: React.FC<{
         searchKeyword={searchKeyword}
         setSearchKeyword={setSearchKeyword}
       />
-      <SubmitButton searchKeyword={searchKeyword} />
+      <SubmitButton
+        searchKeyword={searchKeyword}
+        list={list}
+        setList={setList}
+      />
     </View>
   );
 };

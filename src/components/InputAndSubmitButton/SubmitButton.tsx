@@ -1,10 +1,14 @@
 import { StyleSheet, TouchableOpacity } from "react-native";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { colors } from "../../utils/colors";
+import { LinkDataObject } from "../../types";
+import axios, { AxiosInstance } from "axios";
 
-const SubmitButton: React.FC<{ searchKeyword: string }> = ({
-  searchKeyword,
-}) => {
+const SubmitButton: React.FC<{
+  searchKeyword: string;
+  list: LinkDataObject[];
+  setList: (value: LinkDataObject[]) => void;
+}> = ({ searchKeyword, list, setList }) => {
   return (
     <TouchableOpacity
       style={styles.container}
