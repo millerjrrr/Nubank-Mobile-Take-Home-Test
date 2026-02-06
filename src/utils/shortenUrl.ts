@@ -7,5 +7,5 @@ export const shortenUrl = async (url: string) => {
     baseURL,
   });
 
-  return await client.post("/api/alias", { url });
+  return await client.post("/api/alias", { url }, { timeout: 4000 });
 };

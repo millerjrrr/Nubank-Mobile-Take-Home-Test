@@ -13,7 +13,8 @@ const AppTextInput: React.FC<{
 
   return (
     <TextInput
-      placeholder={"Type an url here to "}
+      testID="url-input"
+      placeholder={"Type an url here..."}
       placeholderTextColor={INACTIVE_CONTRAST}
       autoComplete="off"
       selectionColor={CONTRAST}

@@ -26,9 +26,8 @@ const SubmitButton: React.FC<{
       if (searchKeyword !== "") {
         setBusy(true);
         const { status, data } = await shortenUrl(searchKeyword);
-        if (status === 200) {
+        if (status >= 200 && status < 300) {
           setList([data, ...filteredList]);
-          console.log(data);
         } else {
           setError(true);
         }
@@ -39,7 +38,14 @@ const SubmitButton: React.FC<{
   };
 
   return (
-    <TouchableOpacity style={styles.container} onPress={submit}>
+    <TouchableOpacity
+      testID="submit-button"
+      style={styles.container}
+      onPress={submit}
+      accessibilityRole="button"
+      accessibilityLabel="Shorten URL"
+      disabled={busy}
+    >
       {busy ? (
         <Loader />
       ) : (

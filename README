@@ -24,3 +24,9 @@ TECHNICAL CHOICES
 - TypeScript for type safety and maintainability
 
 - Used in memory state management. In a production app we could use redux and redux persist to keep previously searched links saved on device after app close
+
+TESTING
+
+A unit test is included for the core URL-shortening logic.
+
+UI behavior was validated manually. While an automated UI test was explored, Expo SDK 54 currently introduces limitations in Jest-based UI testing due to the new Winter runtime. Given the scope of the exercise, priority was placed on demonstrating correct test design and isolation rather than fragile tooling workarounds.
