@@ -5,20 +5,13 @@ import InputAndSubmitButton from "./src/components/InputAndSubmitButton";
 import AppHeader from "./src/components/AppHeader";
 import { useState } from "react";
 import AppList from "./src/components/AppList";
+import { LinkDataObject } from "./src/types";
 const { PRIMARY } = colors;
 
 export default function App() {
   const [searchKeyword, setSearchKeyword] = useState("");
-
-  const [list, setList] = useState([
-    {
-      alias: "3556498",
-      _links: {
-        self: "https://www.link-king.com",
-        short: "link-king.com",
-      },
-    },
-  ]);
+  const [list, setList] = useState([] as LinkDataObject[]);
+  const [error, setError] = useState(false);
 
   return (
     <View style={styles.container}>
@@ -29,8 +22,15 @@ export default function App() {
         setSearchKeyword={setSearchKeyword}
         list={list}
         setList={setList}
+        setError={setError}
       />
-      <AppList list={list} />
+      {error ? (
+        <Text style={{ fontSize: 20, color: colors.CONTRAST, margin: 20 }}>
+          Error: Could not connect to server
+        </Text>
+      ) : (
+        <AppList list={list} />
+      )}
     </View>
   );
 }

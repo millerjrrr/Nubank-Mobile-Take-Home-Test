@@ -1,6 +1,9 @@
 import { TextInput } from "react-native";
 import { colors } from "../../utils/colors";
 
+// Text input could easily be adapted to show errors and not submit for incorrect url formats but to make it easy to test
+// I decided not to add this constraint. So any string can be accepted for now
+
 const AppTextInput: React.FC<{
   searchKeyword: string;
   setSearchKeyword: (value: string) => void;

@@ -1,15 +1,26 @@
-import { StyleSheet, Text, View } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  Touchable,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { LinkDataObject } from "../../types";
 import { colors } from "../../utils/colors";
 
-const AppListCard: React.FC<{ linkData: LinkDataObject }> = ({ linkData }) => {
+// Card component for previously searched urls
+
+const AppListCard: React.FC<{ linkData: LinkDataObject; faded: boolean }> = ({
+  linkData,
+  faded,
+}) => {
   const {
     alias,
     _links: { self, short },
   } = linkData;
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { opacity: faded ? 0.6 : 1 }]}>
       <Text style={styles.title}>{short}</Text>
       <Text style={styles.content}>Original: {self}</Text>
       <Text style={styles.content}>Alias: {alias}</Text>

@@ -7,7 +7,5 @@ export const shortenUrl = async (url: string) => {
     baseURL,
   });
 
-  const { data } = await client.post("/api/alias", { url });
-
-  console.log(data);
+  return await client.post("/api/alias", { url });
 };

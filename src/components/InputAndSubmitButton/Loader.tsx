@@ -9,6 +9,8 @@ import Animated, {
 import EvilIcons from "@expo/vector-icons/EvilIcons";
 import { colors } from "../../utils/colors";
 
+// a simple loader. Always good to have when accessing apis
+
 interface LoaderProps {
   size?: number;
   color?: string;
@@ -19,7 +21,7 @@ const Loader: React.FC<LoaderProps> = ({
   color,
   duration = 1000,
 }) => {
-  const { CONTRAST, SECONDARY } = colors;
+  const { CONTRAST } = colors;
   const loaderColor = color || CONTRAST;
 
   const initialRotation = useSharedValue(0);
@@ -48,7 +50,7 @@ const Loader: React.FC<LoaderProps> = ({
 
   return (
     <Animated.View style={transform}>
-      {<EvilIcons name="spinner-3" size={size} color={loaderColor} />}
+      <EvilIcons name="spinner-3" size={size} color={loaderColor} />
     </Animated.View>
   );
 };

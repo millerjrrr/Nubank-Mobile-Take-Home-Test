@@ -1,22 +1,38 @@
-import { StyleSheet, TouchableOpacity } from "react-native";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
-import { colors } from "../../utils/colors";
-import { LinkDataObject } from "../../types";
-import axios, { AxiosInstance } from "axios";
-import { shortenUrl } from "../../utils/shortenUrl";
 import { useState } from "react";
+import { StyleSheet, TouchableOpacity } from "react-native";
+import { LinkDataObject } from "../../types";
+import { colors } from "../../utils/colors";
+import { shortenUrl } from "../../utils/shortenUrl";
 import Loader from "./Loader";
 
 const SubmitButton: React.FC<{
   searchKeyword: string;
   list: LinkDataObject[];
   setList: (value: LinkDataObject[]) => void;
-}> = ({ searchKeyword, list, setList }) => {
-  const [busy, setBusy] = useState(true);
+  setError: (value: boolean) => void;
+}> = ({ searchKeyword, list, setList, setError }) => {
+  const [busy, setBusy] = useState(false);
+
+  const filteredList = list.filter(
+    (item) => item._links.self !== searchKeyword,
+  );
 
   const submit = async () => {
-    setBusy(true);
-    shortenUrl(searchKeyword);
+    try {
+      if (searchKeyword !== "") {
+        setBusy(true);
+        const { status, data } = await shortenUrl(searchKeyword);
+        if (status === 200) {
+          setList([data, ...filteredList]);
+          console.log(data);
+        } else {
+          setError(true);
+        }
+      }
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (

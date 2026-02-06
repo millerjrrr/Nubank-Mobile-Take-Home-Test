@@ -3,12 +3,15 @@ import AppTextInput from "./AppTextInput";
 import SubmitButton from "./SubmitButton";
 import { LinkDataObject } from "../../types";
 
+// input and submit button joined into compact subcomponent as their share some logic
+
 const InputAndSubmitButton: React.FC<{
   searchKeyword: string;
   setSearchKeyword: (value: string) => void;
   list: LinkDataObject[];
   setList: (value: LinkDataObject[]) => void;
-}> = ({ searchKeyword, setSearchKeyword, list, setList }) => {
+  setError: (value: boolean) => void;
+}> = ({ searchKeyword, setSearchKeyword, list, setList, setError }) => {
   return (
     <View style={styles.container}>
       <AppTextInput
@@ -19,6 +22,7 @@ const InputAndSubmitButton: React.FC<{
         searchKeyword={searchKeyword}
         list={list}
         setList={setList}
+        setError={setError}
       />
     </View>
   );
