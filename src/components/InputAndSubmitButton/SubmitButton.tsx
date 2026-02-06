@@ -23,7 +23,10 @@ const SubmitButton: React.FC<{
 
   const submit = async () => {
     try {
-      if (searchKeyword !== "") {
+      if (
+        searchKeyword !== "" &&
+        !list.map((item) => item._links.self).includes(searchKeyword)
+      ) {
         setBusy(true);
         const { status, data } = await shortenUrl(searchKeyword);
         if (status >= 200 && status < 300) {

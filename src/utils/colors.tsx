@@ -1,6 +1,6 @@
 export const colors = {
-  PRIMARY: "#ffffff",
-  SECONDARY: "#ffe3fb",
-  CONTRAST: "#721c72",
-  INACTIVE_CONTRAST: "#a785a7",
+  PRIMARY: "#ffe5f9",
+  SECONDARY: "#e0dae2",
+  CONTRAST: "#8A05BE",
+  INACTIVE_CONTRAST: "#5f5a61",
 };

@@ -14,6 +14,35 @@ The app allows a user to:
 
 OBSERVATIONS
 
+- The API returns an alias and link metadata, but does not include a fully resolved shortened URL in the response payload.
+- The alternative endpoint was also tested and returns the original URL when queried by alias, as documented.
+
+TECHNICAL CHOICES
+
+- React Native + Expo for fast iteration and a predictable development environment
+- TypeScript for type safety and maintainability
+- In-memory state management was used to keep the app simple and aligned with the exercise scope. In a production scenario, a global store (e.g. Redux with persistence) could be used to retain link history across app restarts
+
+TESTING
+
+A unit test is included for the core URL-shortening logic.
+
+UI behavior was validated manually. While an automated UI test was explored, Expo SDK 54 currently introduces limitations in Jest-based UI testing due to the new Winter runtime. Given the scope of the exercise, priority was placed on demonstrating correct test design and isolation rather than fragile tooling workarounds.
+
+OVERVIEW
+
+This project is a small React Native application built as part of the Nubank Mobile Take-Home Test.
+
+The app allows a user to:
+
+- Enter a website URL
+
+- Generate a shortened link using a provided API
+
+- View a history of recently shortened links
+
+OBSERVATIONS
+
 - The api does not seem to fully work. It doesn't actually send a shortened url as part of the object returned.
 - I did test it with the other endpoint but it just returns the alias
 
