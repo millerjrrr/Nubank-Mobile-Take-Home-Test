@@ -9,11 +9,11 @@ const AppHeader = () => {
           color: colors.CONTRAST,
           padding: 5,
           fontWeight: "bold",
-          fontSize: 25,
+          fontSize: 22,
           textAlign: "center",
         }}
       >
-        Nubank Mobile Take Home Test
+        Nubank Mobile Take-Home Test
       </Text>
       <Text
         style={{

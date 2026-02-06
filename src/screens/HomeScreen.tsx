@@ -31,8 +31,8 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    paddingVertical: 40,
-    paddingHorizontal: 15,
+    paddingVertical: 50,
+    paddingHorizontal: 20,
     backgroundColor: PRIMARY,
     alignItems: "center",
     justifyContent: "flex-start",
