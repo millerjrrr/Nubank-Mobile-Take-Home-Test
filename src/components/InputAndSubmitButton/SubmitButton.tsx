@@ -3,22 +3,33 @@ import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { colors } from "../../utils/colors";
 import { LinkDataObject } from "../../types";
 import axios, { AxiosInstance } from "axios";
+import { shortenUrl } from "../../utils/shortenUrl";
+import { useState } from "react";
+import Loader from "./Loader";
 
 const SubmitButton: React.FC<{
   searchKeyword: string;
   list: LinkDataObject[];
   setList: (value: LinkDataObject[]) => void;
 }> = ({ searchKeyword, list, setList }) => {
+  const [busy, setBusy] = useState(true);
+
+  const submit = async () => {
+    setBusy(true);
+    shortenUrl(searchKeyword);
+  };
+
   return (
-    <TouchableOpacity
-      style={styles.container}
-      onPress={() => console.log(searchKeyword)}
-    >
-      <MaterialCommunityIcons
-        name="send-variant-outline"
-        size={32}
-        color={colors.CONTRAST}
-      />
+    <TouchableOpacity style={styles.container} onPress={submit}>
+      {busy ? (
+        <Loader />
+      ) : (
+        <MaterialCommunityIcons
+          name="send-variant-outline"
+          size={32}
+          color={colors.CONTRAST}
+        />
+      )}
     </TouchableOpacity>
   );
 };

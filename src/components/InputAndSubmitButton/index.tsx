@@ -8,7 +8,7 @@ const InputAndSubmitButton: React.FC<{
   setSearchKeyword: (value: string) => void;
   list: LinkDataObject[];
   setList: (value: LinkDataObject[]) => void;
-}> = ({ searchKeyword, setSearchKeyword }) => {
+}> = ({ searchKeyword, setSearchKeyword, list, setList }) => {
   return (
     <View style={styles.container}>
       <AppTextInput

@@ -12,10 +12,11 @@ export default function App() {
 
   const [list, setList] = useState([
     {
-      alias: "https://link-king.com",
-      _links: "https://www.link-king.com",
-      self: "https://www.link-king.com",
-      short: "link-king.com",
+      alias: "3556498",
+      _links: {
+        self: "https://www.link-king.com",
+        short: "link-king.com",
+      },
     },
   ]);
 

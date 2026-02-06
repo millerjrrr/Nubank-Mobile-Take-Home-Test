@@ -1,6 +1,7 @@
 export type LinkDataObject = {
   alias: string;
-  _links: string;
-  self: string;
-  short: string;
+  _links: {
+    self: string;
+    short: string;
+  };
 };

@@ -3,14 +3,16 @@ import { LinkDataObject } from "../../types";
 import { colors } from "../../utils/colors";
 
 const AppListCard: React.FC<{ linkData: LinkDataObject }> = ({ linkData }) => {
-  const { alias, _links, self, short } = linkData;
+  const {
+    alias,
+    _links: { self, short },
+  } = linkData;
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>{alias}</Text>
-      <Text style={styles.content}>Links: {_links}</Text>
+      <Text style={styles.title}>{short}</Text>
       <Text style={styles.content}>Original: {self}</Text>
-      <Text style={styles.content}>Short: {short}</Text>
+      <Text style={styles.content}>Alias: {alias}</Text>
     </View>
   );
 };
