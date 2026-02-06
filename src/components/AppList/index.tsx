@@ -1,12 +1,20 @@
-import { FlatList, StyleSheet } from "react-native";
+import { FlatList, StyleSheet, Text } from "react-native";
 import AppListCard from "./AppListCard";
 import { LinkDataObject } from "../../types";
+import { colors } from "../../utils/colors";
 
 // using FlatList to display past searches, when list array has length 0 nothing will show
 // could implement a message saying search results beforehand but not requested so left blank
 
-const AppList: React.FC<{ list: LinkDataObject[] }> = ({ list }) => {
-  return (
+const AppList: React.FC<{ list: LinkDataObject[]; error: boolean }> = ({
+  list,
+  error,
+}) => {
+  return error ? (
+    <Text style={{ fontSize: 20, color: colors.CONTRAST, margin: 20 }}>
+      Error: Could not connect to server
+    </Text>
+  ) : (
     <FlatList
       data={[...list]}
       renderItem={({ item, index }) => {

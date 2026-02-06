@@ -6,6 +6,9 @@ import { colors } from "../../utils/colors";
 import { shortenUrl } from "../../utils/shortenUrl";
 import Loader from "./Loader";
 
+// the submit function could be refactored into a utility
+// would make more sense if the SubmitButton were used in multiple locations
+
 const SubmitButton: React.FC<{
   searchKeyword: string;
   list: LinkDataObject[];

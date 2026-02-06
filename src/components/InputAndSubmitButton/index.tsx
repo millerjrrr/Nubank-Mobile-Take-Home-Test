@@ -31,6 +31,7 @@ const InputAndSubmitButton: React.FC<{
 const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
+    marginVertical: 10,
   },
 });
 

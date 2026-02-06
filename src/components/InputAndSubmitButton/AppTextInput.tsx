@@ -3,6 +3,7 @@ import { colors } from "../../utils/colors";
 
 // Text input could easily be adapted to show errors and not submit for incorrect url formats but to make it easy to test
 // I decided not to add this constraint. So any string can be accepted for now
+// Chose not to clear test input on submit mainly for ease of testing for testers
 
 const AppTextInput: React.FC<{
   searchKeyword: string;

@@ -1,0 +1,26 @@
+NUBANK MOBILE TAKE HOME TEST
+
+OVERVIEW
+
+This project is a small React Native application built as part of the Nubank Mobile Take-Home Test.
+
+The app allows a user to:
+
+- Enter a website URL
+
+- Generate a shortened link using a provided API
+
+- View a history of recently shortened links
+
+OBSERVATIONS
+
+- The api does not seem to fully work. It doesn't actually send a shortened url as part of the object returned.
+- I did test it with the other endpoint but it just returns the alias
+
+TECHNICAL CHOICES
+
+- React Native + Expo for fast iteration and predictable environment
+
+- TypeScript for type safety and maintainability
+
+- Used in memory state management. In a production app we could use redux and redux persist to keep previously searched links saved on device after app close

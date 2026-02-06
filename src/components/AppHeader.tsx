@@ -7,9 +7,10 @@ const AppHeader = () => {
       <Text
         style={{
           color: colors.CONTRAST,
-          padding: 10,
+          padding: 5,
           fontWeight: "bold",
           fontSize: 25,
+          textAlign: "center",
         }}
       >
         Nubank Mobile Take Home Test
@@ -17,7 +18,7 @@ const AppHeader = () => {
       <Text
         style={{
           color: colors.CONTRAST,
-          padding: 10,
+          padding: 5,
           fontSize: 20,
         }}
       >

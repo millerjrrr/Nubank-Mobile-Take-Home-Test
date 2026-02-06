@@ -1,12 +1,14 @@
 import { StatusBar } from "expo-status-bar";
-import { StyleSheet, Text, View } from "react-native";
-import { colors } from "./src/utils/colors";
-import InputAndSubmitButton from "./src/components/InputAndSubmitButton";
-import AppHeader from "./src/components/AppHeader";
 import { useState } from "react";
+import { StyleSheet, View } from "react-native";
+import AppHeader from "./src/components/AppHeader";
 import AppList from "./src/components/AppList";
+import InputAndSubmitButton from "./src/components/InputAndSubmitButton";
 import { LinkDataObject } from "./src/types";
+import { colors } from "./src/utils/colors";
 const { PRIMARY } = colors;
+
+// Quite a lot of passing around of variables here. I would switch to react-redux for a production app
 
 export default function App() {
   const [searchKeyword, setSearchKeyword] = useState("");
@@ -24,13 +26,7 @@ export default function App() {
         setList={setList}
         setError={setError}
       />
-      {error ? (
-        <Text style={{ fontSize: 20, color: colors.CONTRAST, margin: 20 }}>
-          Error: Could not connect to server
-        </Text>
-      ) : (
-        <AppList list={list} />
-      )}
+      <AppList list={list} error={error} />
     </View>
   );
 }
